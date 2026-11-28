@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b172a">
+<title>BiblioNova | Biblioteca digital</title>
+<style>
+:root{--navy:#0b172a;--green:#10b981;--mint:#dffaf0;--ink:#172338;--muted:#718096;--paper:#f6f8fb}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid #e8edf3}
+.nav{max-width:1120px;margin:auto;padding:16px 22px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.logo{font-weight:850;font-size:23px;letter-spacing:-1px;color:var(--navy)}.logo span{color:var(--green)}
+nav{display:flex;gap:18px;margin-left:auto}nav a{color:#526174;text-decoration:none;font-size:14px;font-weight:650}nav a:hover{color:var(--green)}
+.search{border:1px solid #e1e7ef;border-radius:12px;padding:11px 14px;min-width:210px;font:inherit;outline:none}.search:focus{border-color:var(--green)}
+main{max-width:1120px;margin:auto;padding:28px 22px 60px}
+.hero{background:linear-gradient(120deg,#0b172a,#173b4a 65%,#087e68);border-radius:24px;padding:46px;color:white;display:grid;grid-template-columns:1.4fr .6fr;gap:20px;align-items:center;overflow:hidden}
+.eyebrow{color:#8df0c8;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.06;margin:12px 0}.hero p{color:#d4e4e8;max-width:520px;line-height:1.7}.hero .cta{display:inline-block;background:var(--green);color:#06251c;padding:12px 18px;border-radius:11px;text-decoration:none;font-weight:800;margin-top:8px}
+.hero-art{font-size:110px;text-align:center;filter:drop-shadow(0 20px 18px #0005)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:34px 0 16px}.section-head h2{margin:0;font-size:25px;letter-spacing:-.7px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 20px}.filter{border:1px solid #e0e7ef;background:white;padding:9px 14px;border-radius:999px;color:#526174;font-weight:700;cursor:pointer}.filter.active,.filter:hover{background:var(--navy);border-color:var(--navy);color:white}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.book{background:#fff;border:1px solid #e9eef4;border-radius:17px;padding:12px;transition:.2s;cursor:pointer}.book:hover{transform:translateY(-4px);box-shadow:0 14px 30px #15233a12}
+.cover{height:190px;border-radius:11px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;color:white;font-family:Georgia,serif;font-size:22px;font-weight:bold;line-height:1.2;box-shadow:inset 0 0 0 1px #ffffff25}.cover small{display:block;font:700 10px system-ui;letter-spacing:2px;margin-top:12px;opacity:.8}
+.c1{background:linear-gradient(145deg,#315b68,#142b42)}.c2{background:linear-gradient(145deg,#d28b46,#793d37)}.c3{background:linear-gradient(145deg,#627d59,#203c39)}.c4{background:linear-gradient(145deg,#7770a8,#312d58)}.c5{background:linear-gradient(145deg,#b86b79,#5b2c50)}.c6{background:linear-gradient(145deg,#4e91a5,#17465b)}.c7{background:linear-gradient(145deg,#b28a4c,#604328)}.c8{background:linear-gradient(145deg,#4f716c,#243b3b)}
+.book h3{font-size:15px;margin:12px 2px 4px}.author{font-size:12px;color:var(--muted);margin:0 2px 8px}.tag{font-size:11px;color:#087e60;background:#e5faf2;padding:5px 8px;border-radius:7px;display:inline-block;font-weight:750}
+.empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--muted)}
+footer{background:var(--navy);color:#c6d3df;text-align:center;padding:28px;font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#07111dcc;z-index:10;padding:18px;align-items:center;justify-content:center}.modal.show{display:flex}.dialog{background:white;border-radius:20px;max-width:520px;width:100%;padding:26px;position:relative}.close{position:absolute;right:16px;top:12px;border:0;background:#eef2f6;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}.dialog h2{margin:0 40px 8px 0}.dialog p{line-height:1.65;color:#617084}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:800;cursor:pointer}.primary{background:var(--green);color:#05271d}.secondary{background:#edf2f7;color:#243449}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr .35fr}.hero-art{font-size:75px}}
+@media(max-width:620px){.nav{gap:12px}.nav nav{order:3;width:100%;margin:0;overflow:auto}.search{margin-left:auto;min-width:0;width:100%;order:4}.hero{padding:30px 24px;grid-template-columns:1fr}.hero-art{display:none}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.cover{height:160px;font-size:19px}.section-head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<div class="logo">Biblio<span>Nova</span></div>
+<nav><a href="#inicio">Inicio</a><a href="#catalogo">Catálogo</a><a href="#novedades">Novedades</a><a href="#lista">Mi lista</a></nav>
+<input id="search" class="search" type="search" placeholder="Buscar título o autor..." aria-label="Buscar libros">
+</div></header>
+<main id="inicio">
+<section class="hero"><div><div class="eyebrow">Tu próxima historia comienza aquí</div><h1>Un universo de<br>historias por descubrir.</h1><p>Explora ideas, mundos y conocimientos. Encuentra tu próxima lectura favorita en nuestra biblioteca digital.</p><a class="cta" href="#catalogo">Explorar biblioteca →</a></div><div class="hero-art" aria-hidden="true">📚</div></section>
+<section id="catalogo"><div class="section-head"><div><h2>Explora el catálogo</h2><p>Una selección para despertar tu curiosidad.</p></div></div>
+<div class="filters" id="filters"><button class="filter active" data-cat="Todos">Todos</button><button class="filter" data-cat="Ficción">Ficción</button><button class="filter" data-cat="Ciencia">Ciencia</button><button class="filter" data-cat="Historia">Historia</button><button class="filter" data-cat="Desarrollo personal">Desarrollo personal</button></div>
+<div class="grid" id="books"></div></section>
+<section id="novedades"><div class="section-head"><div><h2>Novedades</h2><p>Descubre lecturas destacadas de nuestra colección de muestra.</p></div></div><p style="color:#718096;font-size:14px">Estamos preparando nuevas incorporaciones para ampliar la biblioteca.</p></section>
+<section id="lista"><div class="section-head"><div><h2>Mi lista</h2><p>Guarda aquí los libros que quieras consultar después.</p></div></div><div class="grid" id="saved"></div></section>
+</main>
+<footer>© 2026 BiblioNova · Una biblioteca para mentes curiosas</footer>
+<div class="modal" id="modal"><div class="dialog"><button class="close" id="close" aria-label="Cerrar">×</button><div id="details"></div></div></div>
+<script>
+const books=[
+{title:"El jardín de los secretos",author:"Clara Montes",cat:"Ficción",year:2022,pages:248,cover:"c1",desc:"Una joven descubre que el viejo jardín de su familia guarda historias que nadie se ha atrevido a contar. Una novela sobre memoria, amistad y nuevos comienzos."},
+{title:"El universo en tus manos",author:"Daniel Ríos",cat:"Ciencia",year:2021,pages:310,cover:"c2",desc:"Un recorrido accesible por las grandes preguntas del cosmos, desde las estrellas hasta los misterios del espacio."},
+{title:"Ecos de la antigüedad",author:"Lucía Herrera",cat:"Historia",year:2020,pages:276,cover:"c3",desc:"Un viaje por civilizaciones antiguas y las ideas que siguen influyendo en nuestro mundo."},
+{title:"Pequeños hábitos, grandes cambios",author:"Mateo Silva",cat:"Desarrollo personal",year:2023,pages:192,cover:"c4",desc:"Ideas prácticas para construir rutinas, organizar tus metas y avanzar paso a paso."},
+{title:"La ciudad de las estrellas",author:"Irene Solís",cat:"Ficción",year:2024,pages:334,cover:"c5",desc:"En una ciudad donde cada persona observa el cielo por razones distintas, dos desconocidos encuentran un propósito compartido."},
+{title:"Mentes curiosas",author:"Andrés Vega",cat:"Ciencia",year:2022,pages:225,cover:"c6",desc:"Experimentos, preguntas y descubrimientos que muestran cómo funciona la ciencia en la vida cotidiana."},
+{title:"Rutas de la historia",author:"Elena Cruz",cat:"Historia",year:2019,pages:288,cover:"c7",desc:"Una introducción ilustrativa a acontecimientos y personajes que transformaron distintas épocas."},
+{title:"Aprender a aprender",author:"Sofía Luna",cat:"Desarrollo personal",year:2024,pages:176,cover:"c8",desc:"Estrategias para estudiar con intención, comprender mejor y desarrollar curiosidad por nuevos temas."}
+];
+let category="Todos",query="",saved=new Set();
+const $=id=>document.getElementById(id);
+function card(b){return `<article class="book" data-title="${b.title.toLowerCase()}" data-author="${b.author.toLowerCase()}" onclick="openBook('${b.title}')"><div class="cover ${b.cover}">${b.title}<small>BIBLIONOVA</small></div><h3>${b.title}</h3><p class="author">${b.author}</p><span class="tag">${b.cat}</span></article>`}
+function render(){let shown=books.filter(b=>(category==="Todos"||b.cat===category)&&(`${b.title} ${b.author}`.toLowerCase().includes(query)));$("books").innerHTML=shown.length?shown.map(card).join(""):'<div class="empty">No encontramos libros con esa búsqueda.</div>';let list=books.filter(b=>saved.has(b.title));$("saved").innerHTML=list.length?list.map(card).join(""):'<div class="empty">Todavía no has guardado libros. Abre uno y pulsa “Agregar a mi lista”.</div>'}
+$("search").addEventListener("input",e=>{query=e.target.value.toLowerCase();render()});
+$("filters").addEventListener("click",e=>{if(e.target.matches("button")){category=e.target.dataset.cat;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===e.target));render()}});
+function openBook(title){let b=books.find(x=>x.title===title);if(!b)return;$("details").innerHTML=`<span class="tag">${b.cat}</span><h2>${b.title}</h2><p><strong>Autor:</strong> ${b.author}<br><strong>Año:</strong> ${b.year} · <strong>Páginas:</strong> ${b.pages}</p><p>${b.desc}</p><div class="actions"><button class="btn primary" onclick="toggleSave('${b.title}')">${saved.has(b.title)?"Quitar de mi lista":"Agregar a mi lista"}</button><button class="btn secondary" onclick="alert('Esta es una ficha de demostración. El contenido de lectura se agregará cuando la biblioteca tenga libros disponibles.')">Leer ahora</button></div>`;$("modal").classList.add("show")}
+function toggleSave(title){saved.has(title)?saved.delete(title):saved.add(title);openBook(title);render()}
+$("close").onclick=()=>$("modal").classList.remove("show");$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.remove("show")});
+render();
+</script>
+</body></html>
